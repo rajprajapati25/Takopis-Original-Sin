@@ -1,0 +1,8 @@
+{
+  "name": "Takopi’s Original Sin Archive",
+  "description": "A melancholic gothic digital archive exploring Takopi’s Original Sin through character galleries, concise story analysis, episode Instagram Reels playback, and shared reader experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

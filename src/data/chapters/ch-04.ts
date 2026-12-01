@@ -1,0 +1,33 @@
+const pages: string[] = [
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p121 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p122 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p123 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p124 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p125 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p126 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p127 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p128 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p129 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p130 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p131 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p132 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p133 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p134-p135 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p136 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p137 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p138 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p139 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p140 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p141 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p142 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p143 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p144 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p145 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p146 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p147 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p148 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p149 .png",
+  "/assets/manga/Ch4/Takopi's Original Sin - c004 (v01) - p150 .png"
+];
+
+export default pages;
