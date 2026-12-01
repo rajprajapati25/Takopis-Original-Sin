@@ -1,10 +1,15 @@
-![Takopi Icon](public/assets/images/Takopi_full_1ad38ea1.webp)
-
-# Takopi’s Original Sin Archive
+<div align="center">
+  <img src="public/assets/images/Takopi_full_1ad38ea1.webp" alt="J2ME Logo" width="140"/>
+  <h1>Takopi’s Original Sin</h1>
+</div>
 
 **Takopi’s Original Sin Archive** is a fan-made digital monograph, episode reels hub, and online manga reader dedicated to ***Takopi’s Original Sin*** (*タコピーの原罪*) by **Taizan 5**. Built with React, TypeScript, Vite, and Tailwind CSS, it pairs a dark, melancholic gothic aesthetic with a fast, distraction-free reading and viewing experience across desktop and mobile.
 
 📸 **Instagram**: [@takopis.og.sin_hindi](https://www.instagram.com/takopis.og.sin_hindi/)
+
+
+### 🌐 Live Web: [takopis-original-sin.vercel.app](https://takopis-original-sin.vercel.app/)
+
 
 ---
 
