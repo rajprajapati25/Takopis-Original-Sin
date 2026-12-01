@@ -425,7 +425,7 @@ export default function MangaReaderPage({ chapterId }: MangaReaderPageProps) {
           </div>
 
           {/* Center/Right: Mode + Zoom + Chapter Switcher */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-line items-center gap-2">
             {/* Strip vs Page Mode (labels hidden on mobile) */}
             <div
               role="group"
