@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronLeft,
@@ -25,6 +25,7 @@ export default function EpisodeReelsPlayer({
   const [activeReelIndex, setActiveReelIndex] = useState(0);
   const [failedCovers, setFailedCovers] = useState<Record<string, boolean>>({});
   const feedRef = useRef<HTMLDivElement>(null);
+  const scrollSettleTimerRef = useRef<number | null>(null);
 
   const current = episodes[activeIndex] ?? episodes[0];
 
@@ -65,31 +66,60 @@ export default function EpisodeReelsPlayer({
     const el = feedRef.current;
     if (!el) return;
     const clamped = Math.max(0, Math.min(totalSlides - 1, slideIdx));
+    const slide = el.children.item(clamped);
+    if (!slide) return;
+    const top =
+      slide.getBoundingClientRect().top -
+      el.getBoundingClientRect().top +
+      el.scrollTop;
     el.scrollTo({
-      top: clamped * el.clientHeight,
+      top,
       behavior: 'smooth',
     });
-    setActiveReelIndex(clamped);
   };
 
   const handleFeedScroll = () => {
-    const el = feedRef.current;
-    if (!el || el.clientHeight === 0) return;
-    const nextIdx = Math.round(el.scrollTop / el.clientHeight);
-    if (nextIdx !== activeReelIndex && nextIdx >= 0 && nextIdx < totalSlides) {
-      setActiveReelIndex(nextIdx);
+    if (scrollSettleTimerRef.current !== null) {
+      window.clearTimeout(scrollSettleTimerRef.current);
     }
+
+    scrollSettleTimerRef.current = window.setTimeout(() => {
+      scrollSettleTimerRef.current = null;
+      const el = feedRef.current;
+      if (!el || el.clientHeight === 0) return;
+
+      const feedTop = el.getBoundingClientRect().top;
+      let nextIdx = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+      Array.from(el.children).forEach((slide, index) => {
+        const distance = Math.abs(
+          slide.getBoundingClientRect().top - feedTop
+        );
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          nextIdx = index;
+        }
+      });
+
+      if (nextIdx >= 0 && nextIdx < totalSlides) {
+        setActiveReelIndex(nextIdx);
+      }
+    }, 180);
   };
+
+  useEffect(() => {
+    return () => {
+      if (scrollSettleTimerRef.current !== null) {
+        window.clearTimeout(scrollSettleTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!fullscreenOpen) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    if (feedRef.current) {
-      feedRef.current.scrollTo({ top: 0 });
-    }
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -110,9 +140,9 @@ export default function EpisodeReelsPlayer({
     };
   }, [fullscreenOpen, activeReelIndex, totalSlides]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (fullscreenOpen && feedRef.current) {
-      feedRef.current.scrollTo({ top: 0 });
+      feedRef.current.scrollTo({ top: 0, behavior: 'auto' });
       setActiveReelIndex(0);
     }
   }, [activeIndex, fullscreenOpen]);

@@ -157,7 +157,12 @@ export const DEFAULT_EPISODES: EpisodeEntry[] = [
     imageAlt: '2016-nen no kimi e (2025)',
     reelCount: 34,
     reels: [
-      'https://www.instagram.com/reel/DO9_fRHktiu',
+      'https://www.instagram.com/p/DgaGwcmOqz0/',
+      'https://www.instagram.com/p/DgaHOWHB-tV/',
+      'https://www.instagram.com/p/Dgb1Zucu1f0/',
+      'https://www.instagram.com/p/Dgb10YSvF9p/',
+      'https://www.instagram.com/p/Dgb2LAppRHV/',
+      
       // Add remaining EP. 01 Instagram Reel URLs here (total 34)
     ],
   },
